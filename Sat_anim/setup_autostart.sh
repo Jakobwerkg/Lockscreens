@@ -6,7 +6,7 @@ cat > "$HOME/.config/autostart/eumetsat-vis006.desktop" <<DESKTOP
 [Desktop Entry]
 Type=Application
 Name=EUMETSAT VIS006
-Exec=python3 $SCRIPT_DIR/Sat_anim.py --screen 1
+Exec=python3 $SCRIPT_DIR/Sat_anim.py --screen 0
 X-GNOME-Autostart-enabled=true
 DESKTOP
 echo "Autostart entry written → $HOME/.config/autostart/eumetsat-vis006.desktop"

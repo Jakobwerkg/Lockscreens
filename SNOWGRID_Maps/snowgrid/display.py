@@ -54,8 +54,12 @@ def list_monitors() -> list[Monitor]:
 def feh_command(cfg: Config, monitors: list[Monitor]) -> list[str]:
     """Build the feh command line for the configured screen."""
     d = cfg.display
+    # With a fixed --geometry, --auto-zoom alone shows an image larger than the
+    # window at 100 % (cropped); --scale-down shrinks it to fit. Both are needed
+    # (--scale-down is ignored in the --fullscreen fallback, --auto-zoom is not).
     cmd = [
-        "feh", "--hide-pointer", "--auto-zoom", "--no-menus", "--quiet", "--image-bg", "black",
+        "feh", "--hide-pointer", "--auto-zoom", "--scale-down", "--no-menus", "--quiet",
+        "--image-bg", "black",
         "--reload", str(d.reload_s), "--slideshow-delay", str(d.slideshow_delay_s),
     ]
     if d.screen < len(monitors):
